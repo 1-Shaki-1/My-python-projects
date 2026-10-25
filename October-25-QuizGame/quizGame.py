@@ -1,0 +1,58 @@
+import tkinter as tk
+
+window = tk.Tk()
+
+class QuizGame:
+    def __init__(self):
+        self.window = window
+        self.window.title("Quiz Game")
+        self.window.geometry("640x480")
+
+        welcome = tk.Label(self.window, text="Quiz Game")
+        welcome.pack(padx=20, pady=0)
+        welcome.config(font=("Arial", 24, "bold"))
+
+        self.progress_label = tk.Label(self.window, text="Progress: 0/10")
+        self.progress_label.pack(padx=20, pady=10)
+
+        self.score = tk.Label(self.window, text="Score: 0")
+        self.score.pack(padx=20, pady=10)
+
+        self.question_label = tk.Label(self.window, text="Question will appear here")
+        self.question_label.pack(padx=20, pady=10)
+
+        self.choice1_button = tk.Button(self.window, text="Choice 1")
+        self.choice1_button.pack(padx=20, pady=5)
+
+        self.choice2_button = tk.Button(self.window, text="Choice 2")
+        self.choice2_button.pack(padx=20, pady=5)
+
+        self.choice3_button = tk.Button(self.window, text="Choice 3")
+        self.choice3_button.pack(padx=20, pady=5)
+
+        self.choice4_button = tk.Button(self.window, text="Choice 4")
+        self.choice4_button.pack(padx=20, pady=5)
+
+        self.next_button = tk.Button(self.window, text="Next Question")
+        self.next_button.pack(padx=20, pady=10)
+
+
+
+quiz_game = QuizGame()
+
+
+
+# NEXT STEPS:
+# Create JSON file for questions and answers
+# Give basic UI for question and answer box
+# Try to display questions and answers from JSON file
+# Move score and progress labels side by side 
+# Space out next button and choices
+# Push code into GitHub
+# Create new README file for project
+
+
+# Teach github next week
+
+
+quiz_game.window.mainloop()
