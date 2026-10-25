@@ -3,4 +3,6 @@
 
 
 ## Improvements 
+Implement different types of animals in the class
+Give more attributes 
 647-703-0800
