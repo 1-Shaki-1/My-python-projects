@@ -54,5 +54,7 @@ quiz_game = QuizGame()
 
 # Teach github next week
 
+# What is a virtual environment? 
+# What is the difference between git, github and CI/CD?
 
 quiz_game.window.mainloop()
