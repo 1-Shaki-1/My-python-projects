@@ -57,4 +57,14 @@ quiz_game = QuizGame()
 # What is a virtual environment? 
 # What is the difference between git, github and CI/CD?
 
+# TERMINAL COMMANDS:
+
+# Command    Definition
+# mkdir <name>    Make a new folder
+# cd <name>    Go into a folder
+# cd ..    Go back up one folder
+# ls    List the files in this folder
+# cat <file>    Show what’s inside a file
+
+
 quiz_game.window.mainloop()
