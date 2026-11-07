@@ -42,7 +42,7 @@ quiz_game = QuizGame()
 
 
 
-# NEXT STEPS:
+# NEXT STEPS/ HOMEWORK:
 # Create JSON file for questions and answers
 # Give basic UI for question and answer box
 # Try to display questions and answers from JSON file
@@ -65,6 +65,9 @@ quiz_game = QuizGame()
 # cd ..    Go back up one folder
 # ls    List the files in this folder
 # cat <file>    Show what’s inside a file
+
+# Document this in a README file
+# Watch github and CICD tutorial on youtube, take notes 
 
 
 quiz_game.window.mainloop()
