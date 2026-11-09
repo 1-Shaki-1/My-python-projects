@@ -1,0 +1,23 @@
+[
+    
+    {
+        "question": "What is the capital of France?",
+        "options": [
+            "Berlin",
+            "Madrid",
+            "Paris",
+            "Rome"
+        ]
+    }    
+    ,
+    {
+        "question": "What is the largest continent in the world?",
+        "options": [
+            "Asia",
+            "Africa",
+            "Europe",
+            "North America"
+        ]
+    }
+
+]

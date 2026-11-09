@@ -1,4 +1,7 @@
 import tkinter as tk
+import json 
+with open("questions.json", "r") as f:
+    quiz_data = json.load(f)
 
 window = tk.Tk()
 
@@ -8,6 +11,8 @@ class QuizGame:
         self.window.title("Quiz Game")
         self.window.geometry("640x480")
 
+        first_question = quiz_data[0]["question"]
+     
         welcome = tk.Label(self.window, text="Quiz Game")
         welcome.pack(padx=20, pady=0)
         welcome.config(font=("Arial", 24, "bold"))
@@ -18,7 +23,7 @@ class QuizGame:
         self.score = tk.Label(self.window, text="Score: 0")
         self.score.pack(padx=20, pady=10)
 
-        self.question_label = tk.Label(self.window, text="Question will appear here")
+        self.question_label = tk.Label(self.window, text=first_question)
         self.question_label.pack(padx=20, pady=10)
 
         self.choice1_button = tk.Button(self.window, text="Choice 1")
@@ -48,8 +53,7 @@ quiz_game = QuizGame()
 # Try to display questions and answers from JSON file
 # Move score and progress labels side by side 
 # Space out next button and choices
-# Push code into GitHub
-# Create new README file for project
+
 
 
 # Teach github next week
