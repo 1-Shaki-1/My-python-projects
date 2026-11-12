@@ -12,6 +12,7 @@ class QuizGame:
         self.window.geometry("640x480")
 
         first_question = quiz_data[0]["question"]
+        options = quiz_data[0]["options"]
      
         welcome = tk.Label(self.window, text="Quiz Game")
         welcome.pack(padx=20, pady=0)
@@ -26,16 +27,16 @@ class QuizGame:
         self.question_label = tk.Label(self.window, text=first_question)
         self.question_label.pack(padx=20, pady=10)
 
-        self.choice1_button = tk.Button(self.window, text="Choice 1")
+        self.choice1_button = tk.Button(self.window, text=options[0])
         self.choice1_button.pack(padx=20, pady=5)
 
-        self.choice2_button = tk.Button(self.window, text="Choice 2")
+        self.choice2_button = tk.Button(self.window, text=options[1])
         self.choice2_button.pack(padx=20, pady=5)
 
-        self.choice3_button = tk.Button(self.window, text="Choice 3")
+        self.choice3_button = tk.Button(self.window, text=options[2])
         self.choice3_button.pack(padx=20, pady=5)
 
-        self.choice4_button = tk.Button(self.window, text="Choice 4")
+        self.choice4_button = tk.Button(self.window, text=options[3])
         self.choice4_button.pack(padx=20, pady=5)
 
         self.next_button = tk.Button(self.window, text="Next Question")
@@ -48,11 +49,8 @@ quiz_game = QuizGame()
 
 
 # NEXT STEPS/ HOMEWORK:
-# Create JSON file for questions and answers
-# Give basic UI for question and answer box
-# Try to display questions and answers from JSON file
 # Move score and progress labels side by side 
-# Space out next button and choices
+# Space out next button and options
 
 
 
