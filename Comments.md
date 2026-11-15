@@ -1,8 +1,9 @@
 
 Homework
-Finish game (Logic must be perfect)
-upload the code docs, readme, instrutions doc on how to run the code on github using terminal
-make one linkedin post on the project and post it on linkedin with the link of the repo
 
+- Research which python UI library to use for inventory tracker
+- Watch SQL video and understand the concept (Use gemini to help)
 
-Expense Tracker - Lay Groundwork (NEXT WEEK)
+NEXT WEEK:
+Create a frontend protoype, which includes all the features mentioned. 
+Make sure you can explain the code
