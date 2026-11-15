@@ -7,6 +7,7 @@ window = tk.Tk()
 
 class QuizGame:
     def __init__(self):
+        self.current_index = 0
         self.window = window
         self.window.title("Quiz Game")
         self.window.geometry("640x480")
@@ -39,8 +40,15 @@ class QuizGame:
         self.choice4_button = tk.Button(self.window, text=options[3])
         self.choice4_button.pack(padx=20, pady=5)
 
-        self.next_button = tk.Button(self.window, text="Next Question")
+        self.next_button = tk.Button(self.window, text="Next Question",command=self.next_question)
         self.next_button.pack(padx=20, pady=10)
+    def next_question(self):
+        self.current_index += 1
+        self.progress_label.config(text=f"Progress: {self.current_index}/10")
+        self.choice1_button.config(text=quiz_data[self.current_index]["options"][0])
+        self.choice2_button.config(text=quiz_data[self.current_index]["options"][1])
+        self.choice3_button.config(text=quiz_data[self.current_index]["options"][2])
+        self.choice4_button.config(text=quiz_data[self.current_index]["options"][3])
 
 
 
@@ -53,11 +61,6 @@ quiz_game = QuizGame()
 # Space out next button and options
 
 
-
-# Teach github next week
-
-# What is a virtual environment? 
-# What is the difference between git, github and CI/CD?
 
 # TERMINAL COMMANDS:
 

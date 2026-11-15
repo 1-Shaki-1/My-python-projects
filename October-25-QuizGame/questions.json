@@ -19,7 +19,19 @@
             "Europe",
             "North America"
         ],
+        
         "answer": "Asia"
+    }
+    ,
+    {
+        "question": "What is the capital of Japan?",
+        "options": [
+            "Seoul",
+            "Beijing",
+            "Tokyo",
+            "Bangkok"
+        ],
+        "answer": "Tokyo"
     }
 
 ]
