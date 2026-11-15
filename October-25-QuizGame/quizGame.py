@@ -15,36 +15,53 @@ class QuizGame:
         first_question = quiz_data[self.current_index]["question"]
         options = quiz_data[self.current_index]["options"]
      
-        welcome = tk.Label(self.window, text="Quiz Game")
+        
+
+        top_frame = tk.Frame(self.window)
+        top_frame.pack(padx=20, pady=10, fill=tk.X)
+        
+        welcome = tk.Label(top_frame, text="Quiz Game")
         welcome.pack(padx=20, pady=0)
         welcome.config(font=("Arial", 24, "bold"))
-
-        self.progress_label = tk.Label(self.window, text="Progress: 1/3")
-        self.progress_label.pack(padx=20, pady=10)
-
-        self.score = tk.Label(self.window, text="Score: 0")
-        self.score.pack(padx=20, pady=10)
-
-        self.question_label = tk.Label(self.window, text=first_question)
-        self.question_label.pack(padx=20, pady=10)
-
-        self.choice1_button = tk.Button(self.window, text=options[0],command=lambda: self.option_selected(options[0]))
-        self.choice1_button.pack(padx=20, pady=5)
-
-        self.choice2_button = tk.Button(self.window, text=options[1],command=lambda: self.option_selected(options[1]))
-        self.choice2_button.pack(padx=20, pady=5)
-
-        self.choice3_button = tk.Button(self.window, text=options[2],command=lambda: self.option_selected(options[2]))
-        self.choice3_button.pack(padx=20, pady=5)
-
-        self.choice4_button = tk.Button(self.window, text=options[3],command=lambda: self.option_selected(options[3]))
-        self.choice4_button.pack(padx=20, pady=5)
-
-        self.next_button = tk.Button(self.window, text="Next Question",command=self.next_question)
-        self.next_button.pack(padx=20, pady=10)
         
-        self.feedback_label = tk.Label(self.window, text="", font=("Arial", 14))
-        self.feedback_label.pack(padx=20, pady=10)
+        self.progress_label = tk.Label(top_frame, text="Progress: 1/3")
+        self.progress_label.pack(side=tk.LEFT, padx=10)
+
+        self.score = tk.Label(top_frame, text="Score: 0")
+        self.score.pack(side=tk.RIGHT, padx=10)
+
+
+        main_frame = tk.Frame(self.window)
+        main_frame.pack( expand=True)
+        
+        self.question_frame = tk.Frame(main_frame)
+        self.question_frame.grid(row=0, column=0, columnspan=2, padx=20, pady=10)
+        
+        self.left_frame = tk.Frame(main_frame)
+        self.left_frame.grid(row=1, column=0, padx=10, pady=10, sticky="nsew")
+        self.right_frame = tk.Frame(main_frame)
+        self.right_frame.grid(row=1, column=1, padx=10, pady=10, sticky="nsew")
+       
+        self.question_label = tk.Label(self.question_frame, text=first_question)
+        self.question_label.pack(padx=20, pady=10, fill=tk.X)
+
+        self.choice1_button = tk.Button(self.left_frame, text=options[0],command=lambda: self.option_selected(options[0]))
+        self.choice1_button.pack(padx=10, pady=5, fill=tk.X)
+
+        self.choice2_button = tk.Button(self.left_frame, text=options[1],command=lambda: self.option_selected(options[1]))
+        self.choice2_button.pack(padx=10, pady=5, fill=tk.X)
+
+        self.choice3_button = tk.Button(self.right_frame, text=options[2],command=lambda: self.option_selected(options[2]))
+        self.choice3_button.pack(padx=10, pady=5, fill=tk.X)
+
+        self.choice4_button = tk.Button(self.right_frame, text=options[3],command=lambda: self.option_selected(options[3]))
+        self.choice4_button.pack(padx=10, pady=5, fill=tk.X)
+
+        self.next_button = tk.Button(main_frame, text="Next Question",command=self.next_question)
+        self.next_button.grid(row=3, column=0, columnspan=2, padx=20, pady=10)
+        
+        self.feedback_label = tk.Label(main_frame, text="", font=("Arial", 14))
+        self.feedback_label.grid(row=2, column=0, columnspan=2, padx=20, pady=10)
         
         self.correct_answer = quiz_data[self.current_index]["answer"]
         self.selected = False
@@ -57,7 +74,6 @@ class QuizGame:
                 self.score.config(text=f"Score: {int(self.score.cget('text').split(': ')[1]) + 1}")
             else:
                 self.score.config(text=f"Score: {int(self.score.cget('text').split(': ')[1]) - 1}")
-                print(f"Selected: {selected_option}, Correct: {self.correct_answer}")
                 self.feedback_label.config(text=f"Incorrect! The correct answer is: {self.correct_answer}", fg="red")
         
     def next_question(self):
@@ -66,13 +82,14 @@ class QuizGame:
             next_q = quiz_data[self.current_index]["question"]
             next_opts = quiz_data[self.current_index]["options"]
             self.progress_label.config(text=f"Progress: {self.current_index + 1}/10")
+            
             self.question_label.config(text=quiz_data[self.current_index]["question"])
             self.choice1_button.config(text=quiz_data[self.current_index]["options"][0],command=lambda: self.option_selected(next_opts[0]))
             self.choice2_button.config(text=quiz_data[self.current_index]["options"][1],command=lambda: self.option_selected(next_opts[1]))
             self.choice3_button.config(text=quiz_data[self.current_index]["options"][2],command=lambda: self.option_selected(next_opts[2]))
             self.choice4_button.config(text=quiz_data[self.current_index]["options"][3],command=lambda: self.option_selected(next_opts[3]))
             self.correct_answer = quiz_data[self.current_index]["answer"]
-            print(f"Next Question: {next_q}, Options: {next_opts}, Correct Answer: {self.correct_answer}")
+          
 
             self.feedback_label.config(text="")
             self.selected = False
@@ -91,7 +108,6 @@ quiz_game = QuizGame()
 
 
 # NEXT STEPS/ HOMEWORK:
-# Move score and progress labels side by side 
 # Space out next button and options
 
 
