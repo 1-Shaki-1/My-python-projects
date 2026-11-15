@@ -1,4 +1,7 @@
+
 # Oct 25 Quiz Game V2
+
+
 
 A simple Python quiz game that asks multiple-choice questions, tracks the player's score, and lets the player try again after finishing the quiz.
 
