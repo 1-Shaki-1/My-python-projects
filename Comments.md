@@ -1,7 +1,7 @@
 
 Homework
 
-- Research which python UI library to use for inventory tracker
+- Research which python UI library to use for inventory tracker - Tkinter
 - Watch SQL video and understand the concept (Use gemini to help)
 
 NEXT WEEK:

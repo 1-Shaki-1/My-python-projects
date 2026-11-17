@@ -7,6 +7,6 @@ Features:
 - Search by ID, name, category
 
 Languages used
-Python(Research on library), SQLlite3
+Python(tkinter), SQLlite3
 
 
