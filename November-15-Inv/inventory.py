@@ -6,14 +6,14 @@ class InventoryFrontend:
     def __init__(self, root):
         self.root = root
         self.root.title("Inventory Management System")
-        self.root.geometry("950x620")
+        self.root.geometry("950x620") # size
         self.root.configure(bg="#f4f6f9")
 
         # Configure clean ttk styling
         self.style = ttk.Style()
         self.style.theme_use("clam")
-        self.style.configure("Treeview", rowheight=28, font=("Arial", 10))
-        self.style.configure("Treeview.Heading", font=("Arial", 10, "bold"))
+        self.style.configure("Treeview", rowheight=28, font=("Arial", 10)) # Taller rows, Clean table view
+        self.style.configure("Treeview.Heading", font=("Arial", 10, "bold")) # Bold headers for better readability
 
         # Build the layout sections
         self._build_top_bar()
@@ -32,11 +32,13 @@ class InventoryFrontend:
         search_frame = tk.Frame(top_frame, bg="#f4f6f9")
         search_frame.pack(side=tk.LEFT)
 
-        tk.Label(search_frame, text="Search:", bg="#f4f6f9", font=("Arial", 10, "bold")).pack(side=tk.LEFT, padx=(0, 5))
+        tk.Label(search_frame, text="Search:", bg="#ffffff", font=("Arial", 10, "bold")).pack(side=tk.LEFT, padx=(0, 5))
         
+        # Using ttk.Entry for search input 
         self.search_entry = ttk.Entry(search_frame, width=25)
         self.search_entry.pack(side=tk.LEFT, padx=5)
 
+        # Using ttk.Combobox for search criteria selection
         self.search_by_combo = ttk.Combobox(
             search_frame, 
             values=["ID", "Name", "Category"], 
@@ -46,13 +48,14 @@ class InventoryFrontend:
         self.search_by_combo.current(1)  # Default to "Name"
         self.search_by_combo.pack(side=tk.LEFT, padx=5)
 
+        # Search and Reset Buttons
         ttk.Button(search_frame, text="Search").pack(side=tk.LEFT, padx=2)
         ttk.Button(search_frame, text="Reset").pack(side=tk.LEFT, padx=2)
 
         # Low-Stock Alert Banner (Right side)
         self.alert_label = tk.Label(
             top_frame,
-            text="⚠ Low Stock Alert: 1 item below threshold!",
+            text="Low Stock Alert: 1 item below threshold!",
             bg="#fee2e2",
             fg="#b91c1c",
             font=("Arial", 10, "bold"),
@@ -67,6 +70,7 @@ class InventoryFrontend:
     # 2. MAIN AREA: Table (Left) + Form (Right)
     # ==========================================
     def _build_main_area(self):
+        # Main container frame for the table and form
         main_frame = tk.Frame(self.root, bg="#f4f6f9")
         main_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=10)
 
@@ -74,6 +78,7 @@ class InventoryFrontend:
         table_frame = tk.Frame(main_frame, bg="white", bd=1, relief=tk.SOLID)
         table_frame.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 15))
 
+        # Define the columns for the Treeview table
         columns = ("id", "name", "category", "quantity", "status")
         self.tree = ttk.Treeview(table_frame, columns=columns, show="headings")
 
@@ -98,6 +103,7 @@ class InventoryFrontend:
         scrollbar = ttk.Scrollbar(table_frame, orient=tk.VERTICAL, command=self.tree.yview)
         self.tree.configure(yscroll=scrollbar.set)
         
+        # Pack the scrollbar and treeview
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         self.tree.pack(fill=tk.BOTH, expand=True)
 
@@ -105,6 +111,7 @@ class InventoryFrontend:
         form_frame = tk.Frame(main_frame, bg="white", bd=1, relief=tk.SOLID, padx=15, pady=15)
         form_frame.pack(side=tk.RIGHT, fill=tk.Y)
 
+        # Form Title
         tk.Label(form_frame, text="Item Details", bg="white", font=("Arial", 12, "bold")).pack(anchor=tk.W, pady=(0, 15))
 
         # Input Fields
@@ -116,6 +123,7 @@ class InventoryFrontend:
         self.name_entry = ttk.Entry(form_frame, width=25)
         self.name_entry.pack(fill=tk.X, pady=(0, 10))
 
+        # Category dropdown using ttk.Combobox 
         self._create_form_field(form_frame, "Category:")
         self.category_combo = ttk.Combobox(
             form_frame, 
@@ -124,6 +132,7 @@ class InventoryFrontend:
         )
         self.category_combo.pack(fill=tk.X, pady=(0, 10))
 
+        # Quantity input field
         self._create_form_field(form_frame, "Quantity:")
         self.qty_entry = ttk.Entry(form_frame, width=25)
         self.qty_entry.pack(fill=tk.X, pady=(0, 10))
@@ -149,6 +158,7 @@ class InventoryFrontend:
         bottom_frame = tk.Frame(self.root, bg="#e2e8f0", bd=1, relief=tk.SOLID, padx=15, pady=10)
         bottom_frame.pack(fill=tk.X, padx=20, pady=(0, 15))
 
+        # Quick Stock Adjust Section
         tk.Label(
             bottom_frame, 
             text="Quick Stock Adjust (Select an item above):", 
