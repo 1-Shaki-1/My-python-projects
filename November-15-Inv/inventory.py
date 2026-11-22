@@ -12,7 +12,7 @@ class InventoryFrontend:
         # Configure clean ttk styling
         self.style = ttk.Style()
         self.style.theme_use("clam")
-        self.style.configure("Treeview", rowheight=28, font=("Arial", 10)) # Taller rows, Clean table view
+        self.style.configure("Treeview", rowheight=28, font=("Arial", 10)) # Taller rows, Clean table view by using treeview
         self.style.configure("Treeview.Heading", font=("Arial", 10, "bold")) # Bold headers for better readability
 
         # Build the layout sections
