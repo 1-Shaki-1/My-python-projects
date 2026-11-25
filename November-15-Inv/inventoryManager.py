@@ -33,10 +33,18 @@ class InventoryManager:
         conn.commit()
         conn.close()
         
-def get_all_items(self):
-        conn = sqlite3.connect(DB_PATH)
-        cursor = conn.cursor()
-        cursor.execute("SELECT * FROM items")
-        items = cursor.fetchall()
-        conn.close()
-        return items
+    def get_all_items(self):
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM items")
+            items = cursor.fetchall()
+            conn.close()
+            return items
+        
+    def get_category_items(self, category):
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM items WHERE category = ?", (category,))
+            items = cursor.fetchall()
+            conn.close()
+            return items

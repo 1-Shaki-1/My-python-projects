@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
-
+import inventoryManager  # Assuming inventoryManager.py is in the same directory
 
 class InventoryFrontend:
     def __init__(self, root):
@@ -79,7 +79,7 @@ class InventoryFrontend:
         table_frame.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 15))
 
         # Define the columns for the Treeview table
-        columns = ("id", "name", "category", "quantity", "status")
+        columns = inventoryManager.InventoryManager().get_all_items()
         self.tree = ttk.Treeview(table_frame, columns=columns, show="headings")
 
         # Column Headers
