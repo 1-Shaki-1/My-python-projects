@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inventory.db")
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inventoryDB.db")
 
 
 class InventoryManager:
@@ -36,7 +36,7 @@ class InventoryManager:
     def get_all_items(self):
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
-            cursor.execute("SELECT * FROM items")
+            cursor.execute("SELECT id, name, category, quantity, price FROM items")
             items = cursor.fetchall()
             conn.close()
             return items

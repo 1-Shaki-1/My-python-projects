@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+from tkinter import messagebox
 import inventoryManager  # Assuming inventoryManager.py is in the same directory
 
 class InventoryFrontend:
@@ -19,7 +20,7 @@ class InventoryFrontend:
         self._build_top_bar()
         self._build_main_area()
         self._build_bottom_bar()
-        self._load_dummy_data()
+        self.load_items()
 
     # ==========================================
     # 1. TOP BAR: Search & Low-Stock Alert Banner
@@ -79,7 +80,7 @@ class InventoryFrontend:
         table_frame.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 15))
 
         # Define the columns for the Treeview table
-        columns = inventoryManager.InventoryManager().get_all_items()
+        columns = ("id", "name", "category", "quantity", "status")
         self.tree = ttk.Treeview(table_frame, columns=columns, show="headings")
 
         # Column Headers
@@ -146,10 +147,10 @@ class InventoryFrontend:
         btn_frame = tk.Frame(form_frame, bg="white")
         btn_frame.pack(fill=tk.X)
 
-        tk.Button(btn_frame, text="Add Item", bg="#16a34a", fg="white", font=("Arial", 10, "bold"), pady=5).pack(fill=tk.X, pady=3)
+        tk.Button(btn_frame, text="Add Item", bg="#16a34a", fg="white", font=("Arial", 10, "bold"), pady=5, command=self.add_item).pack(fill=tk.X, pady=3)
         tk.Button(btn_frame, text="Update Selected", bg="#2563eb", fg="white", font=("Arial", 10, "bold"), pady=5).pack(fill=tk.X, pady=3)
         tk.Button(btn_frame, text="Delete Selected", bg="#dc2626", fg="white", font=("Arial", 10, "bold"), pady=5).pack(fill=tk.X, pady=3)
-        ttk.Button(btn_frame, text="Clear Form").pack(fill=tk.X, pady=(8, 0))
+        ttk.Button(btn_frame, text="Clear Form", command=self.clear_form).pack(fill=tk.X, pady=(8, 0))
 
     # ==========================================
     # 3. BOTTOM BAR: Quick Increment / Decrement
@@ -189,16 +190,51 @@ class InventoryFrontend:
         tk.Label(parent, text=label_text, bg="white", font=("Arial", 9, "bold")).pack(anchor=tk.W, pady=(0, 2))
 
     # Visual placeholder data so you can see how the table looks
-    def _load_dummy_data(self):
-        sample_items = [
-            ("101", "ESP32 Microcontroller", "Electronics", "10 pc available", "OK"),
-            ("102", "BNO085 IMU Sensor", "Sensors", "3 pc available", "LOW STOCK"),
-            ("103", "M3 Brass Standoffs", "Hardware", "25 pc available", "OK"),
-        ]
-        for item in sample_items:
-            tag = ("low_stock",) if item[4] == "LOW STOCK" else ()
-            self.tree.insert("", tk.END, values=item, tags=tag)
+    def load_items(self):
+        print("Cleared old rows from the table.")
+        # 1. Clear old rows from the table
+        for row in self.tree.get_children():
+            self.tree.delete(row)
 
+        # 2. Get all items from the database
+        manager = inventoryManager.InventoryManager()
+        items = manager.get_all_items()
+
+        # 3. Put each item into the table
+        for item in items:
+            item_id, name, category, quantity, price = item
+            status = "LOW STOCK" if quantity < 5 else "OK"
+            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, status))
+            
+    def add_item(self):
+            # 1. Read what the user typed
+            name = self.name_entry.get().strip()
+            category = self.category_combo.get().strip()
+            qty_text = self.qty_entry.get().strip()
+
+            # 2. Check the input
+            if name == "":
+                messagebox.showerror("Error", "Item Name is required")
+                return
+            if not qty_text.isdigit():
+                messagebox.showerror("Error", "Quantity must be a whole number")
+                return
+
+            # 3. Save to the database
+            manager = inventoryManager.InventoryManager()
+            manager.add_item(name, category, int(qty_text), 0.0)   # price = 0.0 for now
+
+            # 4. Refresh the table and clear the form
+            self.load_items()
+            self.clear_form()
+            messagebox.showinfo("Success", f"'{name}' added!")
+
+    def clear_form(self):
+        self.id_entry.delete(0, tk.END)
+        self.name_entry.delete(0, tk.END)
+        self.category_combo.set("")
+        self.qty_entry.delete(0, tk.END)
+        self.threshold_entry.delete(0, tk.END)
 
 if __name__ == "__main__":
     root = tk.Tk()
