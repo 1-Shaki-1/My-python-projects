@@ -230,6 +230,8 @@ class InventoryFrontend:
             messagebox.showinfo("Success", f"'{name}' added!")
 
     def clear_form(self):
+        
+        # Removes all text from the form fields and resets the category dropdown
         self.id_entry.delete(0, tk.END)
         self.name_entry.delete(0, tk.END)
         self.category_combo.set("")
