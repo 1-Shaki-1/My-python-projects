@@ -82,6 +82,7 @@ class InventoryFrontend:
         # Define the columns for the Treeview table
         columns = ("id", "name", "category", "quantity", "status")
         self.tree = ttk.Treeview(table_frame, columns=columns, show="headings")
+        self.tree.bind("<<TreeviewSelect>>", self._on_row_selected)
 
         # Column Headers
         self.tree.heading("id", text="ID")
@@ -148,7 +149,7 @@ class InventoryFrontend:
         btn_frame.pack(fill=tk.X)
 
         tk.Button(btn_frame, text="Add Item", bg="#16a34a", fg="white", font=("Arial", 10, "bold"), pady=5, command=self.add_item).pack(fill=tk.X, pady=3)
-        tk.Button(btn_frame, text="Update Selected", bg="#2563eb", fg="white", font=("Arial", 10, "bold"), pady=5).pack(fill=tk.X, pady=3)
+        tk.Button(btn_frame, text="Update Selected", bg="#2563eb", fg="white", font=("Arial", 10, "bold"), pady=5 ).pack(fill=tk.X, pady=3)
         tk.Button(btn_frame, text="Delete Selected", bg="#dc2626", fg="white", font=("Arial", 10, "bold"), pady=5).pack(fill=tk.X, pady=3)
         ttk.Button(btn_frame, text="Clear Form", command=self.clear_form).pack(fill=tk.X, pady=(8, 0))
 
@@ -238,6 +239,21 @@ class InventoryFrontend:
         self.qty_entry.delete(0, tk.END)
         self.threshold_entry.delete(0, tk.END)
 
+    def _on_row_selected(self, event):
+        selected = self.tree.selection()  # Get selected row IDs
+        if not selected:
+            return  # Ignore empty selection state
+
+        values = self.tree.item(selected[0], "values")  # Read row column values
+        item_id, name, category, quantity, _status = values
+
+        self.clear_form()  # Reset old form entries first
+        self.id_entry.insert(0, item_id)  # Populate ID field
+        self.name_entry.insert(0, name)  # Populate name field
+        self.category_combo.set(category)  # Select matching category
+        self.qty_entry.insert(0, quantity)  # Populate quantity field
+        
+        
 if __name__ == "__main__":
     root = tk.Tk()
     app = InventoryFrontend(root)
