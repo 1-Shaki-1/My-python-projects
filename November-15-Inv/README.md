@@ -11,6 +11,5 @@ Python(tkinter), SQLlite3
 
 
 Future plans:
-Get ID from clicking on respective box
 Deleting selected box
 Make sure low stock threshold gets updated
