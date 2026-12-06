@@ -149,7 +149,7 @@ class InventoryFrontend:
         btn_frame.pack(fill=tk.X)
 
         tk.Button(btn_frame, text="Add Item", bg="#16a34a", fg="white", font=("Arial", 10, "bold"), pady=5, command=self.add_item).pack(fill=tk.X, pady=3)
-        tk.Button(btn_frame, text="Update Selected", bg="#2563eb", fg="white", font=("Arial", 10, "bold"), pady=5 ).pack(fill=tk.X, pady=3)
+        tk.Button(btn_frame, text="Update Selected", bg="#2563eb", fg="white", font=("Arial", 10, "bold"), pady=5 , command=self.update_item).pack(fill=tk.X, pady=3)
         tk.Button(btn_frame, text="Delete Selected", bg="#dc2626", fg="white", font=("Arial", 10, "bold"), pady=5).pack(fill=tk.X, pady=3)
         ttk.Button(btn_frame, text="Clear Form", command=self.clear_form).pack(fill=tk.X, pady=(8, 0))
 
@@ -230,6 +230,30 @@ class InventoryFrontend:
             self.clear_form()
             messagebox.showinfo("Success", f"'{name}' added!")
 
+
+    def update_item(self):
+        item_id = self.id_entry.get().strip()
+        name = self.name_entry.get().strip()
+        category = self.category_combo.get().strip()
+        qty_text = self.qty_entry.get().strip()
+        if not item_id.isdigit():
+            messagebox.showerror("Error", "Select the item to update from the table first")
+            return
+        elif not name:
+            messagebox.showerror("Error", "Item Name is required")
+            return
+        elif not qty_text.isdigit() or int(qty_text) < 0:
+            messagebox.showerror("Error", "Quantity must be a whole number")
+            return
+        
+        qty = int(qty_text)
+        manager = inventoryManager.InventoryManager()
+        manager.update_item(int(item_id), name, category, qty, 0.0)
+        self.load_items()
+        self.clear_form()
+        messagebox.showinfo("Success", f"'{name}' updated!")
+        
+        
     def clear_form(self):
         
         # Removes all text from the form fields and resets the category dropdown
@@ -238,7 +262,8 @@ class InventoryFrontend:
         self.category_combo.set("")
         self.qty_entry.delete(0, tk.END)
         self.threshold_entry.delete(0, tk.END)
-
+    
+    # Gets item details from selected row displays it on fields.
     def _on_row_selected(self, event):
         selected = self.tree.selection()  # Get selected row IDs
         if not selected:
@@ -252,7 +277,7 @@ class InventoryFrontend:
         self.name_entry.insert(0, name)  # Populate name field
         self.category_combo.set(category)  # Select matching category
         self.qty_entry.insert(0, quantity)  # Populate quantity field
-        
+        self.threshold_entry.insert(0, 5)  # Populate threshold field
         
 if __name__ == "__main__":
     root = tk.Tk()

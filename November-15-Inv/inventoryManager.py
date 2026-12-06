@@ -33,6 +33,17 @@ class InventoryManager:
         conn.commit()
         conn.close()
         
+    def update_item(self, item_id, name, category, quantity, price):
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE items SET name = ?, category = ?, quantity = ?, price = ? WHERE id = ?",
+            (name, category, quantity, price, item_id)
+        )
+        conn.commit()
+        conn.close()
+        
+        
     def get_all_items(self):
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
