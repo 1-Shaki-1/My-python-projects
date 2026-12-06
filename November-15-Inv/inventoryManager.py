@@ -17,29 +17,38 @@ class InventoryManager:
                 name TEXT NOT NULL,
                 category TEXT,
                 quantity INTEGER,
-                price REAL
+                price REAL DEFAULT 0.00,
+                low_stock_threshold INTEGER DEFAULT 5
             )
-        """)                                   # 3. execute
+        """)           
+        # 3. execute
         conn.commit()                          # 4. commit
         conn.close()                           # 5. close
 
-    def add_item(self, name, category, quantity, price):
+    def add_item(self, name, category, quantity, price, low_stock_threshold):
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute(
-            "INSERT INTO items (name, category, quantity, price) VALUES (?, ?, ?, ?)",
-            (name, category, quantity, price)
+            "INSERT INTO items (name, category, quantity, price, low_stock_threshold) VALUES (?, ?, ?, ?, ?)",
+            (name.capitalize(), category, quantity, price, low_stock_threshold)
         )
         conn.commit()
         conn.close()
         
-    def update_item(self, item_id, name, category, quantity, price):
+    def update_item(self, item_id, name, category, quantity, price, low_stock_threshold):
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute(
-            "UPDATE items SET name = ?, category = ?, quantity = ?, price = ? WHERE id = ?",
-            (name, category, quantity, price, item_id)
+            "UPDATE items SET name = ?, category = ?, quantity = ?, price = ?, low_stock_threshold = ? WHERE id = ?",
+            (name.capitalize(), category, quantity, price, low_stock_threshold, item_id)
         )
+        conn.commit()
+        conn.close()
+        
+    def delete_item(self, item_id):
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM items WHERE id = ?", (item_id,))
         conn.commit()
         conn.close()
         
@@ -47,7 +56,7 @@ class InventoryManager:
     def get_all_items(self):
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
-            cursor.execute("SELECT id, name, category, quantity, price FROM items")
+            cursor.execute("SELECT id, name, category, quantity, price, low_stock_threshold FROM items")
             items = cursor.fetchall()
             conn.close()
             return items

@@ -12,4 +12,4 @@ Python(tkinter), SQLlite3
 
 Future plans:
 Deleting selected box
-Make sure low stock threshold gets updated
+
