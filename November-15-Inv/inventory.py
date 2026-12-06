@@ -289,6 +289,7 @@ class InventoryFrontend:
         manager.update_item(int(item_id), name, category, qty, price, low_stock_threshold)
         self.load_items()
         self.clear_form()
+        self.load_warning_alert()
         messagebox.showinfo("Success", f"'{name}' updated!")
         
     def delete_item(self):
@@ -303,6 +304,7 @@ class InventoryFrontend:
             manager.delete_item(int(item_id))
             self.load_items()
             self.clear_form()
+            self.load_warning_alert()
             messagebox.showinfo("Deleted", "Item deleted successfully.")
             
     def increment_quantity(self):
@@ -326,7 +328,7 @@ class InventoryFrontend:
         manager.update_item(int(item_id), self.name_entry.get(), self.category_combo.get(), new_qty, float(self.price_entry.get().replace("$", "")), int(self.threshold_entry.get()))
         self.load_items()
         self.clear_form()
-      
+        self.load_warning_alert()
         
     def decrement_quantity(self):
         item_id = self.id_entry.get().strip()
@@ -353,7 +355,7 @@ class InventoryFrontend:
         manager.update_item(int(item_id), self.name_entry.get(), self.category_combo.get(), new_qty, float(self.price_entry.get().replace("$", "")), int(self.threshold_entry.get()))
         self.load_items()
         self.clear_form()
-    
+        self.load_warning_alert()
     def load_warning_alert(self):
         manager = inventoryManager.InventoryManager()
         items = manager.get_all_items()

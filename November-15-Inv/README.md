@@ -10,6 +10,5 @@ Languages used
 Python(tkinter), SQLlite3
 
 
-Future plans:
-Deleting selected box
+
 
