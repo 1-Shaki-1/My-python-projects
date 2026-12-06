@@ -68,3 +68,26 @@ class InventoryManager:
             items = cursor.fetchall()
             conn.close()
             return items
+        
+        
+    def search_item(self,query, criteria ):
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
+        if criteria == "id":
+            cursor.execute(
+                "SELECT id, name, category, quantity, price, low_stock_threshold FROM items WHERE id = ?",
+                int(query)
+            )  
+        elif criteria == "name":
+            cursor.execute(
+                "SELECT id, name, category, quantity, price, low_stock_threshold FROM items WHERE name LIKE ?",
+                (f"%{query}%",)
+            )
+        elif criteria == "category":
+            cursor.execute(
+                "SELECT id, name, category, quantity, price, low_stock_threshold FROM items WHERE category LIKE ?",
+                (f"%{query}%",)
+            )        
+        items = cursor.fetchall()
+        conn.close()
+        return items

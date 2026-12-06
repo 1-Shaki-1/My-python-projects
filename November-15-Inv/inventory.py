@@ -166,7 +166,7 @@ class InventoryFrontend:
         # CRUD Action Buttons
         btn_frame = tk.Frame(form_frame, bg=self.main_color)
         btn_frame.pack(fill=tk.X)
-
+        
         tk.Button(btn_frame, text="Add Item", bg="#16a34a", fg="white", font=("Arial", 10, "bold"), pady=5, command=self.add_item).pack(fill=tk.X, pady=3)
         tk.Button(btn_frame, text="Update Selected", bg="#2563eb", fg="white", font=("Arial", 10, "bold"), pady=5 , command=self.update_item).pack(fill=tk.X, pady=3)
         tk.Button(btn_frame, text="Delete Selected", bg="#dc2626", fg="white", font=("Arial", 10, "bold"), pady=5, command=self.delete_item).pack(fill=tk.X, pady=3)
@@ -356,6 +356,8 @@ class InventoryFrontend:
         self.load_items()
         self.clear_form()
         self.load_warning_alert()
+        
+        
     def load_warning_alert(self):
         manager = inventoryManager.InventoryManager()
         items = manager.get_all_items()
@@ -394,7 +396,23 @@ class InventoryFrontend:
         price_value = price.replace("$", "")  # Remove $ for display
         self.price_entry.insert(0, price_value)  # Populate price field
         self.threshold_entry.insert(0, low_stock_threshold)  # Populate threshold field
+    
+    def search(self):
+        query = self.search_entry.get().strip()
+        criteria = self.search_by_combo.get().lower()  # Convert to lowercase for consistency
 
+        if not query:
+            messagebox.showerror("Error", "Please enter a search query.")
+            return
+
+        manager = inventoryManager.InventoryManager()
+        results = manager.search_item(query, criteria)
+
+        self.tree.delete(*self.tree.get_children())  # Clear current table rows
+        for item in results:
+            item_id, name, category, quantity, price, low_stock_threshold = item
+            status = "LOW STOCK" if quantity < low_stock_threshold else "OK"
+            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, low_stock_threshold, status))
 if __name__ == "__main__":
     root = tk.Tk()
     app = InventoryFrontend(root)
