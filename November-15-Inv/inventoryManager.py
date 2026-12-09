@@ -73,17 +73,22 @@ class InventoryManager:
     def search_item(self,query, criteria ):
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
-        if criteria == "id":
+        if criteria == "ID":
+            try:
+                query = int(query)  # Convert to integer for ID search
+            except ValueError:
+                conn.close()
+                return []  # Return empty list if conversion fails
             cursor.execute(
                 "SELECT id, name, category, quantity, price, low_stock_threshold FROM items WHERE id = ?",
-                int(query)
+                (query,)
             )  
-        elif criteria == "name":
+        elif criteria == "Name":
             cursor.execute(
                 "SELECT id, name, category, quantity, price, low_stock_threshold FROM items WHERE name LIKE ?",
                 (f"%{query}%",)
             )
-        elif criteria == "category":
+        elif criteria == "Category":
             cursor.execute(
                 "SELECT id, name, category, quantity, price, low_stock_threshold FROM items WHERE category LIKE ?",
                 (f"%{query}%",)

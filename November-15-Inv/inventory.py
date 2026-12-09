@@ -59,11 +59,10 @@ class InventoryFrontend:
             width=10
         )
         self.search_by_combo.current(1)  # Default to "Name"
-        self.search_by_combo.pack(side=tk.LEFT, padx=5,command=self.search)  # Trigger search on selection change
-
+        self.search_by_combo.pack(side=tk.LEFT, padx=5)  
         # Search and Reset Buttons
-        ttk.Button(search_frame, text="Search").pack(side=tk.LEFT, padx=2)
-        ttk.Button(search_frame, text="Reset").pack(side=tk.LEFT, padx=2)
+        ttk.Button(search_frame, text="Search", command=self.search).pack(side=tk.LEFT, padx=2)
+        ttk.Button(search_frame, text="Reset", command=self.reset_search).pack(side=tk.LEFT, padx=2)
 
         # Low-Stock Alert Banner (Right side)
         self.alert_label = tk.Label(
@@ -399,7 +398,7 @@ class InventoryFrontend:
     
     def search(self):
         query = self.search_entry.get().strip()
-        criteria = self.search_by_combo.get().lower()  # Convert to lowercase for consistency
+        criteria = self.search_by_combo.get()  # Get the selected criteria
 
         if not query:
             messagebox.showerror("Error", "Please enter a search query.")
@@ -412,8 +411,14 @@ class InventoryFrontend:
         for item in results:
             item_id, name, category, quantity, price, low_stock_threshold = item
             status = "LOW STOCK" if quantity < low_stock_threshold else "OK"
-            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, low_stock_threshold, status))
-            
+            tags = ("low_stock",) if status == "LOW STOCK" else ()
+            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, low_stock_threshold, status), tags=tags)
+        print(f"Search completed for query '{query}' with criteria '{criteria}'. {len(results)} results found.")
+        
+    def reset_search(self):
+        self.search_entry.delete(0, tk.END)  # Clear search input
+        self.search_by_combo.current(1)  # Reset to default "Name"
+        self.load_items()  # Reload all items into the table    
             
 if __name__ == "__main__":
     root = tk.Tk()
