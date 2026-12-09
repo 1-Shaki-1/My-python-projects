@@ -59,7 +59,7 @@ class InventoryFrontend:
             width=10
         )
         self.search_by_combo.current(1)  # Default to "Name"
-        self.search_by_combo.pack(side=tk.LEFT, padx=5)
+        self.search_by_combo.pack(side=tk.LEFT, padx=5,command=self.search)  # Trigger search on selection change
 
         # Search and Reset Buttons
         ttk.Button(search_frame, text="Search").pack(side=tk.LEFT, padx=2)
@@ -413,6 +413,8 @@ class InventoryFrontend:
             item_id, name, category, quantity, price, low_stock_threshold = item
             status = "LOW STOCK" if quantity < low_stock_threshold else "OK"
             self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, low_stock_threshold, status))
+            
+            
 if __name__ == "__main__":
     root = tk.Tk()
     app = InventoryFrontend(root)
