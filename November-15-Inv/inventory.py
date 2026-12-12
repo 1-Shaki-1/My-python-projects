@@ -226,7 +226,7 @@ class InventoryFrontend:
         for item in items:
             item_id, name, category, quantity, price, low_stock_threshold = item
             status = "LOW STOCK" if quantity < low_stock_threshold else "OK"
-            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, low_stock_threshold, status))
+            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, status, low_stock_threshold), tags=("low_stock",) if status == "LOW STOCK" else ())
         
         self.load_warning_alert()  # Update the low-stock alert after loading items
 
@@ -385,7 +385,7 @@ class InventoryFrontend:
             return  # Ignore empty selection state
 
         values = self.tree.item(selected[0], "values")  # Read row column values
-        item_id, name, category, quantity, price, low_stock_threshold, _status = values
+        item_id, name, category, quantity, price, _status, low_stock_threshold = values
 
         self.clear_form()  # Reset old form entries first
         self.id_entry.insert(0, item_id)  # Populate ID field
