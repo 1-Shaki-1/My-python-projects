@@ -67,6 +67,14 @@ class InventoryManager:
             cursor.execute("DELETE FROM sqlite_sequence WHERE name = 'items'") # Deletes the auto-increment sequence for  items table if empty
         elif row is None:
             return  # No rows found, exit the function
+        
+        existing_ids = [row[0] for row in cursor.fetchall()]
+        for i in range(0, existing_ids[-1]):  # Loop through the range of existing IDs
+            cursor.execute("SELECT id FROM items ORDER BY id")
+            old_ids = [row[0] for row in cursor.fetchall()]
+            for old_id in old_ids:
+                if old_id > i + 1:
+                    cursor.execute("UPDATE items SET id = ? WHERE id = ?", (old_id - 1, old_id))
         conn.commit()
         conn.close()
         
@@ -74,7 +82,7 @@ class InventoryManager:
     def get_all_items(self):
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
-            cursor.execute("SELECT id, name, category, quantity, price, low_stock_threshold FROM items")
+            cursor.execute("SELECT id, name, category, quantity, price, low_stock_threshold FROM items ORDER BY id ASC")
             items = cursor.fetchall()
             conn.close()
             return items
