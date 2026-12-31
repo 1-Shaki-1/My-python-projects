@@ -28,9 +28,20 @@ class InventoryManager:
     def add_item(self, name, category, quantity, price, low_stock_threshold):
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
+
+        cursor.execute("SELECT id FROM items ORDER BY id")
+        existing_ids = [row[0] for row in cursor.fetchall()]
+
+        next_id = 1
+        for existing_id in existing_ids:
+            if existing_id == next_id:
+                next_id += 1
+            elif existing_id > next_id:
+                break
+
         cursor.execute(
-            "INSERT INTO items (name, category, quantity, price, low_stock_threshold) VALUES (?, ?, ?, ?, ?)",
-            (name.capitalize(), category, quantity, price, low_stock_threshold)
+            "INSERT INTO items (id, name, category, quantity, price, low_stock_threshold) VALUES (?, ?, ?, ?, ?, ?)",
+            (next_id, name.capitalize(), category, quantity, price, low_stock_threshold)
         )
         conn.commit()
         conn.close()
@@ -49,6 +60,13 @@ class InventoryManager:
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("DELETE FROM items WHERE id = ?", (item_id,))
+        
+        cursor.execute("SELECT COUNT(*) FROM items")
+        row = cursor.fetchone()
+        if row[0] == 0:
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name = 'items'") # Deletes the auto-increment sequence for  items table if empty
+        elif row is None:
+            return  # No rows found, exit the function
         conn.commit()
         conn.close()
         
@@ -74,11 +92,6 @@ class InventoryManager:
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         if criteria == "ID":
-            try:
-                query = int(query)  # Convert to integer for ID search
-            except ValueError:
-                conn.close()
-                return []  # Return empty list if conversion fails
             cursor.execute(
                 "SELECT id, name, category, quantity, price, low_stock_threshold FROM items WHERE id = ?",
                 (query,)

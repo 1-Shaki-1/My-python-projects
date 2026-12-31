@@ -132,8 +132,9 @@ class InventoryFrontend:
 
         # Input Fields
         self._create_form_field(form_frame, "Item ID:")  
-        self.id_entry = ttk.Entry(form_frame, width=25)
-        self.id_entry.pack(fill=tk.X, pady=(0, 10))  
+        self.id_var = tk.StringVar()
+        self.id_entry = ttk.Entry(form_frame, width=25, textvariable=self.id_var, state="readonly")
+        self.id_entry.pack(fill=tk.X, pady=(0, 10))
 
         self._create_form_field(form_frame, "Item Name:")
         self.name_entry = ttk.Entry(form_frame, width=25)
@@ -259,12 +260,12 @@ class InventoryFrontend:
 
 
     def update_item(self):
-        item_id = self.id_entry.get().strip()
+        item_id = self._get_selected_item_id()
         name = self.name_entry.get().strip()
         category = self.category_combo.get().strip()
         qty_text = self.qty_entry.get().strip()
         price_text = self.price_entry.get().strip()
-        if not item_id.isdigit():
+        if item_id is None:
             messagebox.showerror("Error", "Select the item to update from the table first")
             return
         elif not name:
@@ -285,30 +286,30 @@ class InventoryFrontend:
             return
         low_stock_threshold = int(threshold_text)
         manager = inventoryManager.InventoryManager()
-        manager.update_item(int(item_id), name, category, qty, price, low_stock_threshold)
+        manager.update_item(item_id, name, category, qty, price, low_stock_threshold)
         self.load_items()
         self.clear_form()
         self.load_warning_alert()
         messagebox.showinfo("Success", f"'{name}' updated!")
         
     def delete_item(self):
-        item_id = self.id_entry.get().strip()
-        if not item_id.isdigit():
+        item_id = self._get_selected_item_id()
+        if item_id is None:
             messagebox.showerror("Error", "Select the item to delete from the table first")
             return
 
         confirm = messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this item?")
         if confirm:
             manager = inventoryManager.InventoryManager()
-            manager.delete_item(int(item_id))
+            manager.delete_item(item_id)
             self.load_items()
             self.clear_form()
             self.load_warning_alert()
             messagebox.showinfo("Deleted", "Item deleted successfully.")
             
     def increment_quantity(self):
-        item_id = self.id_entry.get().strip()
-        if not item_id.isdigit():
+        item_id = self._get_selected_item_id()
+        if item_id is None:
             messagebox.showerror("Error", "Select the item to increment from the table first")
             return
 
@@ -316,7 +317,7 @@ class InventoryFrontend:
         # Fetch current quantity
         items = manager.get_all_items()
         for item in items:
-            if item[0] == int(item_id):
+            if item[0] == item_id:
                 current_qty = item[3]
                 break
         else:
@@ -324,14 +325,14 @@ class InventoryFrontend:
             return
 
         new_qty = current_qty + 1
-        manager.update_item(int(item_id), self.name_entry.get(), self.category_combo.get(), new_qty, float(self.price_entry.get().replace("$", "")), int(self.threshold_entry.get()))
+        manager.update_item(item_id, self.name_entry.get(), self.category_combo.get(), new_qty, float(self.price_entry.get().replace("$", "")), int(self.threshold_entry.get()))
         self.load_items()
         self.clear_form()
         self.load_warning_alert()
         
     def decrement_quantity(self):
-        item_id = self.id_entry.get().strip()
-        if not item_id.isdigit():
+        item_id = self._get_selected_item_id()
+        if item_id is None:
             messagebox.showerror("Error", "Select the item to decrement from the table first")
             return
 
@@ -339,7 +340,7 @@ class InventoryFrontend:
         # Fetch current quantity
         items = manager.get_all_items()
         for item in items:
-            if item[0] == int(item_id):
+            if item[0] == item_id:
                 current_qty = item[3]
                 break
         else:
@@ -351,7 +352,7 @@ class InventoryFrontend:
             return
 
         new_qty = current_qty - 1
-        manager.update_item(int(item_id), self.name_entry.get(), self.category_combo.get(), new_qty, float(self.price_entry.get().replace("$", "")), int(self.threshold_entry.get()))
+        manager.update_item(item_id, self.name_entry.get(), self.category_combo.get(), new_qty, float(self.price_entry.get().replace("$", "")), int(self.threshold_entry.get()))
         self.load_items()
         self.clear_form()
         self.load_warning_alert()
@@ -370,12 +371,30 @@ class InventoryFrontend:
     def clear_form(self):
         
         # Removes all text from the form fields and resets the category dropdown
-        self.id_entry.delete(0, tk.END)
+        self.id_var.set("")
         self.name_entry.delete(0, tk.END)
         self.category_combo.set("")
         self.qty_entry.delete(0, tk.END)
         self.price_entry.delete(0, tk.END)
         self.threshold_entry.delete(0, tk.END)
+
+    def _get_selected_item_id(self):
+        selected = self.tree.selection()
+        if selected:
+            values = self.tree.item(selected[0], "values")
+            if values:
+                try:
+                    return int(values[0])
+                except (TypeError, ValueError):
+                    return None
+
+        item_id = self.id_entry.get().strip()
+        if item_id:
+            try:
+                return int(item_id)
+            except ValueError:
+                return None
+        return None
     
     
     # Gets item details from selected row displays it on fields.
@@ -388,7 +407,7 @@ class InventoryFrontend:
         item_id, name, category, quantity, price, _status, low_stock_threshold = values
 
         self.clear_form()  # Reset old form entries first
-        self.id_entry.insert(0, item_id)  # Populate ID field
+        self.id_var.set(str(item_id))  # Populate ID field
         self.name_entry.insert(0, name)  # Populate name field
         self.category_combo.set(category)  # Select matching category
         self.qty_entry.insert(0, quantity)  # Populate quantity field

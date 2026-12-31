@@ -13,6 +13,6 @@ def read_as_lists():
         for row in reader:
             print(row)
 
-if __name__ == "__main__":
-    print("\n--- Read as lists ---")
-    read_as_lists()
+
+print("\n--- Read as lists ---")
+read_as_lists()
