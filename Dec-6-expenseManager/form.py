@@ -30,7 +30,7 @@ def read_as_listsDict():
     Reader = csv.DictReader(file)
 
     for line in writer:
-        print(line['_age_')
+        print(line['_Age_')
 
 '''
 print("\n--- Read as lists ---")
