@@ -2,7 +2,7 @@ import csv
 from pathlib import Path
 
 FILENAME = Path(__file__).resolve().parent / "data" / "sample.csv"
-NEWFILENAME
+NEWFILENAME = Path(__file__).resolve().parent / "data" / "sample-copy.csv"
 
 #name = input("Enter your name: ")
 #age = input("Enter your age: ")
@@ -14,24 +14,31 @@ def read_as_lists():
         for row in reader:
             print(row)
 
-'''
+
 
 #TODO: test this function, see how it goes
 def write_as_lists():
-    with open(NEWFILENAME,"w") as newfile
-    writer = csv.writer(file, delimiter='/t')
+    with open(FILENAME, "r", encoding="utf-8-sig", newline="") as file:
+            reader = csv.reader(file)
+            with open(NEWFILENAME,"w") as newfile:
+                writer = csv.writer(newfile, delimiter=',')
 
-    for line in reader:
-        print(line)
+                for line in reader:
+                    writer.writerow(line)
+                    print(line)
 
 #Dictreader implementation
 def read_as_listsDict():
-    with open(FILENAME,"r") as newfile
-    Reader = csv.DictReader(file)
+    with open(FILENAME,"r") as newfile:
+        reader = csv.DictReader(newfile)
+        reader.fieldnames = [field.strip() for field in reader.fieldnames] # Strips whitespace from field names
+        for line in reader:
+            print(line['Age'])
 
-    for line in writer:
-        print(line['_Age_')
 
-'''
 print("\n--- Read as lists ---")
 read_as_lists()
+print("\n--- Write as lists ---")
+write_as_lists()
+print("\n--- Read as listsDict ---")
+read_as_listsDict()
