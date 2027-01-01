@@ -3,7 +3,7 @@ Build an expense tracker to track expenses, revenue, and calculate monthly incom
 Using CSV spreadsheets to log data, to ensure your data saves
 
 ## PROGRESS
-- reading/writing from a csv
+- reading/writing from a csv, step for saving data
 
 ## GOALS:
 
