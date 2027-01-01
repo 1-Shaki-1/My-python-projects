@@ -92,12 +92,12 @@ class InventoryFrontend:
         table_frame.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 15))
 
         # Define the columns for the Treeview table
-        columns = ("id", "name", "category", "quantity", "price", "status")
+        columns = ("#", "name", "category", "quantity", "price", "status")
         self.tree = ttk.Treeview(table_frame, columns=columns, show="headings")
         self.tree.bind("<<TreeviewSelect>>", self._on_row_selected)
 
         # Column Headers
-        self.tree.heading("id", text="ID")
+        self.tree.heading("#", text="#")
         self.tree.heading("name", text="Item Name")
         self.tree.heading("category", text="Category")
         self.tree.heading("quantity", text="Quantity")
@@ -105,7 +105,7 @@ class InventoryFrontend:
         self.tree.heading("status", text="Status")
 
         # Column Widths
-        self.tree.column("id", width=60, anchor=tk.CENTER)
+        self.tree.column("#", width=60, anchor=tk.CENTER)
         self.tree.column("name", width=180, anchor=tk.W)
         self.tree.column("category", width=120, anchor=tk.W)
         self.tree.column("quantity", width=110, anchor=tk.CENTER)
@@ -214,7 +214,8 @@ class InventoryFrontend:
 
     # Visual placeholder data so you can see how the table looks
     def load_items(self):
-        print("Cleared old rows from the table.")
+       
+        
         # 1. Clear old rows from the table
         for row in self.tree.get_children():
             self.tree.delete(row)
@@ -222,13 +223,19 @@ class InventoryFrontend:
         # 2. Get all items from the database
         manager = inventoryManager.InventoryManager()
         items = manager.get_all_items()
-
-        # 3. Put each item into the table
-        for item in items:
-            item_id, name, category, quantity, price, low_stock_threshold = item
+        iid = enumerate(items, start=1)  
+        for display_id, item in iid:
+            
+            item_id, name, category, quantity, price,low_stock_threshold = item
+           
             status = "LOW STOCK" if quantity < low_stock_threshold else "OK"
-            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, status, low_stock_threshold), tags=("low_stock",) if status == "LOW STOCK" else ())
-        
+            self.tree.insert(
+                "",
+                tk.END,
+                iid=str(item_id),
+                values=(display_id, name, category, quantity, price, status, low_stock_threshold),
+            )
+ 
         self.load_warning_alert()  # Update the low-stock alert after loading items
 
     def add_item(self):
@@ -384,7 +391,7 @@ class InventoryFrontend:
             values = self.tree.item(selected[0], "values")
             if values:
                 try:
-                    return int(values[0])
+                    return int(selected[0])
                 except (TypeError, ValueError):
                     return None
 
@@ -398,14 +405,14 @@ class InventoryFrontend:
     
     
     # Gets item details from selected row displays it on fields.
-    def _on_row_selected(self, event):
+    def _on_row_selected(self, event=None):
         selected = self.tree.selection()  # Get selected row IDs
         if not selected:
             return  # Ignore empty selection state
 
         values = self.tree.item(selected[0], "values")  # Read row column values
-        item_id, name, category, quantity, price, _status, low_stock_threshold = values
-
+        display_id, name, category, quantity, price, _status, low_stock_threshold = values
+        item_id = int(selected[0])  # Uses treeview ID as actual ID
         self.clear_form()  # Reset old form entries first
         self.id_var.set(str(item_id))  # Populate ID field
         self.name_entry.insert(0, name)  # Populate name field
@@ -427,12 +434,12 @@ class InventoryFrontend:
         results = manager.search_item(query, criteria)
 
         self.tree.delete(*self.tree.get_children())  # Clear current table rows
-        for item in results:
+        for display_id, item in enumerate(results, start=1):
             item_id, name, category, quantity, price, low_stock_threshold = item
             status = "LOW STOCK" if quantity < low_stock_threshold else "OK"
             tags = ("low_stock",) if status == "LOW STOCK" else ()
-            self.tree.insert("", tk.END, values=(item_id, name, category, quantity, price, low_stock_threshold, status), tags=tags)
-        print(f"Search completed for query '{query}' with criteria '{criteria}'. {len(results)} results found.")
+            self.tree.insert("", tk.END, iid=str(item_id), values=(display_id, name, category, quantity, price,  status,low_stock_threshold), tags=tags)
+       
         
     def reset_search(self):
         self.search_entry.delete(0, tk.END)  # Clear search input
