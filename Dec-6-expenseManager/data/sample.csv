@@ -1,4 +1,4 @@
-Name,	Age
-John,	13
-Sam,	29
-Miguel,	23
+Date,Purchase,Amount
+"February 1,2024", Grocery Store, 45.67
+"February 3,2024", Gas Station, 30.00
+"February 5,2024", Online Shopping, 120.50
